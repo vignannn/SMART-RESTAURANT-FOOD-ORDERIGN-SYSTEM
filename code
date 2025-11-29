@@ -1,0 +1,60 @@
+#include <stdio.h>
+int main() {
+
+    int item_code[50], quantity[50];
+    int prices[] = {180, 160, 150,100,200,60,15,40,10};  
+    char *items[] = {"Mutton Biryani", "Chicken Biryani", "Prawns Biryani","Dal Fry","Butter Chicken","Butter Chiicken","Soft_ Drinks","Pulka (2pices)", "water_bottle"};
+
+    int num_items;
+    float item_total, total_bill = 0;
+
+    printf("~ WELCOME TO OUR RESTAURANT ~\n");
+    printf("\n ~ Menu ~ \n");
+    printf("Code   Item            price\n");
+    printf("1    Mutton Biryani    180\n");
+    printf("2    Chicken Biryani   160\n");
+    printf("3    Prawns Biryani    150\n");
+    printf("4    Dal Fry           100\n");
+    printf("5    Butter Chicken    200\n");
+    printf("6    Butter Naan       60\n");
+    printf("7    Pulka (2 Pieces)  15\n");
+    printf("8    SoftDrinks        40\n");
+    printf("9    Water Bottle      10\n");
+
+    printf("\nEnter number of items you want to order: ");
+    scanf("%d", &num_items);
+
+    for (int i = 0; i < num_items; i++) 
+    {
+        printf("\nEnter item %d code: ", i + 1);
+        scanf("%d", &item_code[i]);
+
+        if (item_code[i] < 1 || item_code[i] > 5) 
+		{
+            printf("Invalid item code! Try again.\n");
+            i--; 
+            continue;
+        }
+
+        printf("Enter quantity: ");
+        scanf("%d", &quantity[i]);
+    }
+    printf("\n ~ Bill Deatils ~ \n");
+
+    for (int i = 0; i < num_items; i++) 
+	{
+        item_total = prices[item_code[i]] * quantity[i];
+        total_bill += item_total;
+
+        printf("%s x %d = $%.2f\n",
+               items[item_code[i]],
+               quantity[i],
+               item_total);
+    }
+
+    printf("-----------------------------------------------\n");
+    printf("Total Bill: $%.2f\n", total_bill);
+    printf("-----------------------------------------------\n");
+
+    return 0;
+}
